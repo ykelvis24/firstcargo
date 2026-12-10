@@ -2,62 +2,278 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Track Shipment | First Cargo</title>
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description" content="Track your First Cargo shipment and stay informed about its delivery progress.">
+
+  <title>Track Your Shipment | First Cargo</title>
+
+  <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-<header class="header">
-<nav class="navbar container">
-<a href="index.html" class="logo"><span class="logo-icon">T</span><span>FIRST<span class="logo-blue">CARGO</span><small>GLOBAL LOGISTICS</small></span></a>
-<button class="menu-toggle" id="menuToggle">☰</button>
-<ul class="nav-links" id="navLinks">
-<li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li><li><a href="services.html">Services</a></li><li><a href="what-we-deliver.html">What We Deliver</a></li><li><a href="why-choose-us.html">Why Choose Us</a></li><li><a href="tracking.html">Track Shipment</a></li><li><a href="contact.html" class="nav-track">Contact Us</a></li>
-</ul>
-</nav>
-</header>
+  <!-- HEADER -->
+  <header class="header">
+    <nav class="navbar container">
 
-<section class="page-hero">
-<div class="container">
-<span class="eyebrow light-eyebrow">SHIPMENT VISIBILITY</span>
-<h1>Track Your Shipment</h1>
-<p>Stay informed about your cargo transportation journey.</p>
-</section>
+      <a href="index.html" class="logo">
+        <span class="logo-icon">F</span>
+        <span>
+          FIRST<span class="logo-blue">CARGO</span>
+          <small>GLOBAL LOGISTICS</small>
+        </span>
+      </a>
 
-<section class="section">
-<div class="container">
-<div class="tracking-box">
-<span class="eyebrow">CARGO TRACKING</span>
-<h2>Where Is Your <span>Shipment?</span></h2>
-<p>Enter the tracking reference provided by our team.</p>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+        ☰
+      </button>
 
-<form class="tracking-form" id="trackingForm">
-<input type="text" id="trackingNumber" placeholder="Enter your tracking number" required>
-<button class="btn btn-primary" type="submit">Track Shipment →</button>
-</form>
-<p id="trackingMessage" class="tracking-message" aria-live="polite"></p>
-</div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="what-we-deliver.html">What We Deliver</a></li>
+        <li><a href="why-choose-us.html">Why Choose Us</a></li>
+        <li><a href="tracking.html" class="active">Track Shipment</a></li>
+        <li><a href="contact.html" class="nav-track">Contact Us</a></li>
+      </ul>
 
-<div class="section-heading tracking-help">
-<span class="eyebrow">NEED HELP?</span>
-<h2>Having Trouble Tracking?</h2>
-<p>If you do not have a tracking reference or need assistance with a shipment, please contact our support team.</p>
-<a href="contact.html" class="btn btn-primary">Contact Support</a>
-</div>
-</div>
-</section>
+    </nav>
+  </header>
 
-<footer class="footer">
-<div class="container footer-grid">
-<div class="footer-brand"><a href="index.html" class="logo footer-logo"><span class="logo-icon">T</span><span>FIRST<span class="logo-blue">CARGO</span><small>GLOBAL LOGISTICS</small></span></a><p>Connecting destinations and delivering dependable cargo and logistics solutions.</p></div>
-<div><h3>Quick Links</h3><a href="index.html">Home</a><a href="about.html">About Us</a><a href="services.html">Services</a><a href="contact.html">Contact</a></div>
-<div><h3>Our Services</h3><a href="services.html">Air Freight</a><a href="services.html">Ocean Freight</a><a href="services.html">Precious Minerals</a></div>
-<div><h3>Contact Information</h3><p>16 Kennedy Street, Cline Town, Freetown, Sierra Leone</p><a href="tel:+23273225754">+232 73 225754</a><a href="mailto:info@Firstcargoair.com">info@Firstcargoair.com</a></div>
-</div>
-<div class="footer-bottom"><div class="container"><p>© <span class="year"></span> Trust Cargo. All Rights Reserved.</p><a href="#">Back to Top ↑</a></div></div>
-</footer>
-<script src="script.js"></script>
+
+  <!-- TRACKING HERO -->
+  <section class="page-hero tracking-hero">
+
+    <div class="container tracking-hero-content">
+
+      <span class="eyebrow light-eyebrow">
+        SHIPMENT VISIBILITY
+      </span>
+
+      <h1>Track Your Shipment</h1>
+
+      <p>
+        Stay informed at every stage of your cargo journey.
+        Enter your tracking reference to check the latest shipment updates.
+      </p>
+
+    </div>
+
+  </section>
+
+
+  <!-- TRACKING SEARCH -->
+  <section class="section tracking-main-section">
+
+    <div class="container">
+
+      <div class="tracking-search-wrapper">
+
+        <div class="tracking-search-icon">
+          <span>01</span>
+          <small>SHIPMENT TRACKING</small>
+        </div>
+
+        <div class="tracking-box">
+
+          <span class="eyebrow">TRACK YOUR CARGO</span>
+
+          <h2>
+            Where Is Your <span>Shipment?</span>
+          </h2>
+
+          <p>
+            Enter the unique tracking reference provided by First Cargo
+            to view your shipment information.
+          </p>
+
+          <form class="tracking-form" id="trackingForm">
+
+            <div class="tracking-input-wrapper">
+              <label for="trackingNumber">Tracking Number</label>
+
+              <input
+                type="text"
+                id="trackingNumber"
+                placeholder="e.g. FC-2026-00125"
+                autocomplete="off"
+                required
+              >
+            </div>
+
+            <button class="btn btn-primary" type="submit">
+              Track Shipment <span>→</span>
+            </button>
+
+          </form>
+
+          <p
+            id="trackingMessage"
+            class="tracking-message"
+            aria-live="polite">
+          </p>
+
+          <div class="tracking-search-footer">
+            <span> <span class="tracking-dot"></span> Secure shipment lookup</span>
+            <span>Tracking reference required</span>
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- TRACKING INFORMATION -->
+      <div class="tracking-info-grid">
+
+        <div class="tracking-info-card">
+
+          <div class="tracking-info-number">01</div>
+
+          <h3>Enter Your Reference</h3>
+
+          <p>
+            Enter the tracking number supplied by our team when your
+            shipment was registered.
+          </p>
+
+        </div>
+
+
+        <div class="tracking-info-card">
+
+          <div class="tracking-info-number">02</div>
+
+          <h3>View Shipment Updates</h3>
+
+          <p>
+            Check the latest recorded shipment status, location and
+            movement history.
+          </p>
+
+        </div>
+
+
+        <div class="tracking-info-card">
+
+          <div class="tracking-info-number">03</div>
+
+          <h3>Stay Informed</h3>
+
+          <p>
+            Follow your cargo's progress and contact our team if you
+            need further assistance.
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <!-- HELP SECTION -->
+      <div class="tracking-help-section">
+
+        <div class="tracking-help-content">
+
+          <span class="eyebrow">WE ARE HERE TO HELP</span>
+
+          <h2>Need Assistance With Your Shipment?</h2>
+
+          <p>
+            Can't find your tracking reference or need help understanding
+            your shipment updates? Our team is available to assist you.
+          </p>
+
+          <a href="contact.html" class="btn btn-primary">
+            Contact Our Team →
+          </a>
+
+        </div>
+
+        <div class="tracking-help-decoration">
+          <span>FC</span>
+          <small>FIRST CARGO</small>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- FOOTER -->
+  <footer class="footer">
+
+    <div class="container footer-grid">
+
+      <div class="footer-brand">
+
+        <a href="index.html" class="logo footer-logo">
+          <span class="logo-icon">T</span>
+
+          <span>
+            FIRST<span class="logo-blue">CARGO</span>
+            <small>GLOBAL LOGISTICS</small>
+          </span>
+        </a>
+
+        <p>
+          Connecting destinations and delivering dependable cargo
+          and logistics solutions.
+        </p>
+
+      </div>
+
+
+      <div>
+        <h3>Quick Links</h3>
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="services.html">Services</a>
+        <a href="contact.html">Contact</a>
+      </div>
+
+
+      <div>
+        <h3>Our Services</h3>
+        <a href="services.html">Air Freight</a>
+        <a href="services.html">Ocean Freight</a>
+        <a href="services.html">Precious Minerals</a>
+      </div>
+
+
+      <div>
+        <h3>Contact Information</h3>
+        <p>16 Kennedy Street, Cline Town, Freetown, Sierra Leone</p>
+        <a href="tel:+23273225754">+232 73 225754</a>
+        <a href="mailto:info@trustcargoair.com">info@trustcargoair.com</a>
+      </div>
+
+    </div>
+
+
+    <div class="footer-bottom">
+
+      <div class="container">
+
+        <p>
+          © <span class="year"></span> First Cargo. All Rights Reserved.
+        </p>
+
+        <a href="#">Back to Top ↑</a>
+
+      </div>
+
+    </div>
+
+  </footer>
+
+
+  <script src="script.js"></script>
+
 </body>
 </html>

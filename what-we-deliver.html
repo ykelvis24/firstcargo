@@ -2,68 +2,489 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>What We Deliver | First Cargo</title>
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description" content="Discover the different types of cargo First Cargo helps coordinate, including commercial goods, industrial equipment, precious minerals and specialised shipments.">
+
+  <title>What We Deliver | First Cargo</title>
+
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
+
 <body>
 
-<header class="header">
-<nav class="navbar container">
-<a href="index.html" class="logo"><span class="logo-icon">T</span><span>FIRST<span class="logo-blue">CARGO</span><small>GLOBAL LOGISTICS</small></span></a>
-<button class="menu-toggle" id="menuToggle">☰</button>
-<ul class="nav-links" id="navLinks">
-<li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li><li><a href="services.html">Services</a></li><li><a href="what-we-deliver.html">What We Deliver</a></li><li><a href="why-choose-us.html">Why Choose Us</a></li><li><a href="tracking.html">Track Shipment</a></li><li><a href="contact.html" class="nav-track">Contact Us</a></li>
-</ul>
-</nav>
-</header>
+  <!-- HEADER -->
+  <header class="header">
+    <nav class="navbar container">
 
-<section class="page-hero">
-<div class="container">
-<span class="eyebrow light-eyebrow">OUR CARGO CAPABILITIES</span>
-<h1>What We Deliver</h1>
-<p>Moving different types of goods and commodities across destinations.</p>
-</section>
+      <a href="index.html" class="logo">
+        <span class="logo-icon">T</span>
+        <span>
+          FIRST<span class="logo-blue">CARGO</span>
+          <small>GLOBAL LOGISTICS</small>
+        </span>
+      </a>
 
-<section class="section">
-<div class="container">
-<div class="section-heading">
-<span class="eyebrow">OUR CARGO CATEGORIES</span>
-<h2>What Can We <span>Transport?</span></h2>
-<p>Explore the types of cargo we can help coordinate for transportation, subject to applicable regulations and handling requirements.</p>
-</div>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+        ☰
+      </button>
 
-<div class="deliver-grid">
-<div class="deliver-item"><span>01</span><h3>Commercial Goods</h3><p>General merchandise, business supplies and commercial products.</p></div>
-<div class="deliver-item"><span>02</span><h3>Industrial Equipment</h3><p>Machinery, heavy equipment, tools and industrial components.</p></div>
-<div class="deliver-item"><span>03</span><h3>Precious Minerals</h3><p>Gold, diamonds and other eligible valuable minerals with appropriate documentation.</p></div>
-<div class="deliver-item"><span>04</span><h3>Electronics</h3><p>Electronic devices, computers, accessories and technology equipment.</p></div>
-<div class="deliver-item"><span>05</span><h3>Personal Effects</h3><p>Household belongings, personal items and eligible relocation cargo.</p></div>
-<div class="deliver-item"><span>06</span><h3>Documents & Parcels</h3><p>Business documents, packages and smaller consignments.</p></div>
-<div class="deliver-item"><span>07</span><h3>Automotive Parts</h3><p>Vehicle components, spare parts and automotive accessories.</p></div>
-<div class="deliver-item"><span>08</span><h3>Bulk Commodities</h3><p>Eligible raw materials and commercial bulk shipments.</p></div>
-<div class="deliver-item"><span>09</span><h3>Specialised Cargo</h3><p>Other approved cargo requiring specific transportation arrangements.</p></div>
-</div>
-</div>
-</section>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="what-we-deliver.html" class="active">What We Deliver</a></li>
+        <li><a href="why-choose-us.html">Why Choose Us</a></li>
+        <li><a href="tracking.html">Track Shipment</a></li>
+        <li><a href="contact.html" class="nav-track">Contact Us</a></li>
+      </ul>
 
-<section class="contact-banner">
-<div class="container contact-banner-content">
-<div><h2>Have Something to Ship?</h2><p>Contact us to discuss your cargo requirements.</p></div>
-<a href="contact.html" class="btn btn-white">Contact Us →</a>
-</div>
-</section>
+    </nav>
+  </header>
 
-<footer class="footer">
-<div class="container footer-grid">
-<div class="footer-brand"><a href="index.html" class="logo footer-logo"><span class="logo-icon">T</span><span>FIRST<span class="logo-blue">CARGO</span><small>GLOBAL LOGISTICS</small></span></a><p>Connecting destinations and delivering dependable cargo and logistics solutions.</p></div>
-<div><h3>Quick Links</h3><a href="index.html">Home</a><a href="about.html">About Us</a><a href="services.html">Services</a><a href="contact.html">Contact</a></div>
-<div><h3>Our Services</h3><a href="services.html">Air Freight</a><a href="services.html">Ocean Freight</a><a href="services.html">Precious Minerals</a></div>
-<div><h3>Contact Information</h3><p>16 Kennedy Street, Cline Town, Freetown, Sierra Leone</p><a href="tel:+23273225754">+232 73 225754</a><a href="mailto:info@trustcargoair.com">info@Firstcargoair.com</a></div>
-</div>
-<div class="footer-bottom"><div class="container"><p>© <span class="year"></span> First Cargo. All Rights Reserved.</p><a href="#">Back to Top ↑</a></div></div>
-</footer>
-<script src="script.js"></script>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero deliver-hero">
+    <div class="container page-hero-content">
+
+      <span class="eyebrow light-eyebrow">
+        OUR CARGO CAPABILITIES
+      </span>
+
+      <h1>What We Deliver</h1>
+
+      <p>
+        From everyday commercial goods to specialised cargo,
+        we help move your shipments across destinations.
+      </p>
+
+      <div class="deliver-hero-buttons">
+        <a href="#cargo-categories" class="btn btn-primary">
+          Explore Cargo Categories
+        </a>
+
+        <a href="contact.html" class="btn btn-outline-light">
+          Discuss Your Shipment
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- INTRODUCTION -->
+  <section class="section deliver-intro-section">
+
+    <div class="container deliver-intro-grid">
+
+      <div class="deliver-intro-content reveal">
+
+        <span class="eyebrow">CARGO HANDLING CAPABILITIES</span>
+
+        <h2>
+          Supporting the Movement of
+          <span>Different Cargo Types</span>
+        </h2>
+
+        <p>
+          Every shipment has its own requirements. Whether you are
+          transporting commercial products, industrial machinery,
+          valuable commodities or personal belongings, First Cargo
+          helps coordinate suitable logistics arrangements.
+        </p>
+
+        <p>
+          Our cargo solutions are organised around shipment type,
+          destination, documentation and applicable transportation
+          requirements.
+        </p>
+
+        <a href="services.html" class="text-link">
+          Explore Our Services →
+        </a>
+
+      </div>
+
+      <div class="deliver-intro-image reveal">
+
+        <img
+          src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1000&q=85"
+          alt="Organised cargo and goods inside a logistics warehouse"
+          loading="lazy"
+        >
+
+        <div class="deliver-image-caption">
+          <strong>Different Cargo. Coordinated Solutions.</strong>
+          <span>Logistics support for diverse shipment requirements.</span>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- CARGO CATEGORIES -->
+  <section class="section deliver-main-section" id="cargo-categories">
+
+    <div class="container">
+
+      <div class="section-heading">
+
+        <span class="eyebrow">OUR CARGO CATEGORIES</span>
+
+        <h2>
+          What Can We <span>Transport?</span>
+        </h2>
+
+        <p>
+          Explore some of the cargo categories we can help coordinate
+          for transportation, subject to applicable regulations,
+          documentation and handling requirements.
+        </p>
+
+      </div>
+
+
+      <div class="deliver-grid">
+
+        <!-- 01 COMMERCIAL GOODS -->
+        <article class="deliver-item reveal">
+
+          <div class="deliver-image">
+            <img
+              src="images/wwd.jpg"
+              alt="Commercial products and packaged merchandise"
+              loading="lazy"
+            >
+            <span class="deliver-number">01</span>
+          </div>
+
+          <div class="deliver-content">
+            <span class="deliver-category">BUSINESS & TRADE</span>
+            <h3>Commercial Goods</h3>
+            <p>
+              General merchandise, business supplies and commercial
+              products for local and international movement.
+            </p>
+          </div>
+
+        </article>
+
+
+        <!-- 02 INDUSTRIAL EQUIPMENT -->
+        <article class="deliver-item reveal">
+
+          <div class="deliver-image">
+            <img
+              src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=800&q=85"
+              alt="Industrial machinery and engineering equipment"
+              loading="lazy"
+            >
+            <span class="deliver-number">02</span>
+          </div>
+
+          <div class="deliver-content">
+            <span class="deliver-category">INDUSTRIAL</span>
+            <h3>Industrial Equipment</h3>
+            <p>
+              Machinery, heavy equipment, tools and industrial
+              components requiring suitable transport arrangements.
+            </p>
+          </div>
+
+        </article>
+
+
+        <!-- 03 PRECIOUS MINERALS -->
+        <article class="deliver-item reveal">
+
+          <div class="deliver-image">
+            <img
+              src="https://images.unsplash.com/photo-1610375461246-83df859d849d?auto=format&fit=crop&w=800&q=85"
+              alt="Gold and valuable mineral commodities"
+              loading="lazy"
+            >
+            <span class="deliver-number">03</span>
+          </div>
+
+          <div class="deliver-content">
+            <span class="deliver-category">VALUABLE COMMODITIES</span>
+            <h3>Precious Minerals</h3>
+            <p>
+              Gold, diamonds and other eligible valuable minerals
+              with appropriate documentation and regulatory approval.
+            </p>
+          </div>
+
+        </article>
+
+
+        <!-- 04 ELECTRONICS -->
+        <article class="deliver-item reveal">
+
+          <div class="deliver-image">
+            <img
+              src="https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=800&q=85"
+              alt="Electronic devices and technology equipment"
+              loading="lazy"
+            >
+            <span class="deliver-number">04</span>
+          </div>
+
+          <div class="deliver-content">
+            <span class="deliver-category">TECHNOLOGY</span>
+            <h3>Electronics</h3>
+            <p>
+              Electronic devices, computers, accessories and
+              technology equipment requiring appropriate handling.
+            </p>
+          </div>
+
+        </article>
+
+
+        <!-- 05 PERSONAL EFFECTS -->
+        <article class="deliver-item reveal">
+
+          <div class="deliver-image">
+            <img
+              src="https://images.unsplash.com/photo-1600518464441-9154a4dea21b?auto=format&fit=crop&w=800&q=85"
+              alt="Household belongings packed for transportation"
+              loading="lazy"
+            >
+            <span class="deliver-number">05</span>
+          </div>
+
+          <div class="deliver-content">
+            <span class="deliver-category">PERSONAL SHIPMENTS</span>
+            <h3>Personal Effects</h3>
+            <p>
+              Household belongings, personal items and eligible
+              relocation cargo.
+            </p>
+          </div>
+
+        </article>
+
+
+        <!-- 06 DOCUMENTS AND PARCELS -->
+        <article class="deliver-item reveal">
+
+          <div class="deliver-image">
+            <img
+              src="https://images.unsplash.com/photo-1600267165477-6d4cc741b379?auto=format&fit=crop&w=800&q=85"
+              alt="Packages and parcels prepared for delivery"
+              loading="lazy"
+            >
+            <span class="deliver-number">06</span>
+          </div>
+
+          <div class="deliver-content">
+            <span class="deliver-category">SMALL CONSIGNMENTS</span>
+            <h3>Documents & Parcels</h3>
+            <p>
+              Business documents, packages and smaller consignments
+              requiring dependable transportation.
+            </p>
+          </div>
+
+        </article>
+
+
+        <!-- 07 AUTOMOTIVE PARTS -->
+        <article class="deliver-item reveal">
+
+          <div class="deliver-image">
+            <img
+              src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=800&q=85"
+              alt="Automotive components and vehicle spare parts"
+              loading="lazy"
+            >
+            <span class="deliver-number">07</span>
+          </div>
+
+          <div class="deliver-content">
+            <span class="deliver-category">AUTOMOTIVE</span>
+            <h3>Automotive Parts</h3>
+            <p>
+              Vehicle components, spare parts and automotive
+              accessories for businesses and individuals.
+            </p>
+          </div>
+
+        </article>
+
+
+        <!-- 08 BULK COMMODITIES -->
+        <article class="deliver-item reveal">
+
+          <div class="deliver-image">
+            <img
+              src="https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&w=800&q=85"
+              alt="Agricultural commodities and bulk raw materials"
+              loading="lazy"
+            >
+            <span class="deliver-number">08</span>
+          </div>
+
+          <div class="deliver-content">
+            <span class="deliver-category">BULK SHIPMENTS</span>
+            <h3>Bulk Commodities</h3>
+            <p>
+              Eligible raw materials, agricultural products and
+              commercial bulk shipments.
+            </p>
+          </div>
+
+        </article>
+
+
+        <!-- 09 SPECIALISED CARGO -->
+        <article class="deliver-item reveal">
+
+          <div class="deliver-image">
+            <img
+              src="images/special.jpg"
+              alt="Specialised cargo loaded for international transportation"
+              loading="lazy"
+            >
+            <span class="deliver-number">09</span>
+          </div>
+
+          <div class="deliver-content">
+            <span class="deliver-category">SPECIALISED LOGISTICS</span>
+            <h3>Specialised Cargo</h3>
+            <p>
+              Other approved cargo requiring specific transportation
+              arrangements and handling considerations.
+            </p>
+          </div>
+
+        </article>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- CARGO REQUIREMENTS -->
+  <section class="deliver-note-section">
+
+    <div class="container deliver-note">
+
+      <div class="deliver-note-icon">i</div>
+
+      <div>
+        <h3>Important Cargo Information</h3>
+        <p>
+          Cargo acceptance depends on the nature of the goods,
+          destination regulations, available transportation options,
+          required documentation and handling conditions.
+          Restricted or prohibited items cannot be accepted.
+          Contact our team to discuss your shipment before making
+          transportation arrangements.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- CONTACT CTA -->
+  <section class="contact-banner">
+
+    <div class="container contact-banner-content">
+
+      <div>
+        <span class="eyebrow light-eyebrow">LET'S MOVE YOUR CARGO</span>
+        <h2>Have Something to Ship?</h2>
+        <p>
+          Tell us what you need to transport and let us discuss
+          suitable logistics arrangements.
+        </p>
+      </div>
+
+      <a href="contact.html" class="btn btn-white">
+        Discuss Your Shipment →
+      </a>
+
+    </div>
+
+  </section>
+
+
+  <!-- FOOTER -->
+  <footer class="footer">
+
+    <div class="container footer-grid">
+
+      <div class="footer-brand">
+
+        <a href="index.html" class="logo footer-logo">
+          <span class="logo-icon">T</span>
+          <span>
+            FIRST<span class="logo-blue">CARGO</span>
+            <small>GLOBAL LOGISTICS</small>
+          </span>
+        </a>
+
+        <p>
+          Connecting destinations and delivering dependable
+          cargo and logistics solutions.
+        </p>
+
+      </div>
+
+
+      <div>
+        <h3>Quick Links</h3>
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="services.html">Services</a>
+        <a href="what-we-deliver.html">What We Deliver</a>
+        <a href="contact.html">Contact</a>
+      </div>
+
+
+      <div>
+        <h3>Our Services</h3>
+        <a href="services.html">Air Freight</a>
+        <a href="services.html">Ocean Freight</a>
+        <a href="services.html">Road Transportation</a>
+        <a href="services.html">Precious Minerals</a>
+      </div>
+
+
+      <div>
+        <h3>Contact Information</h3>
+        <p>16 Kennedy Street, Cline Town, Freetown, Sierra Leone</p>
+        <a href="tel:+23273225754">+232 73 225754</a>
+        <a href="mailto:info@trustcargoair.com">info@trustcargoair.com</a>
+      </div>
+
+    </div>
+
+
+    <div class="footer-bottom">
+
+      <div class="container">
+        <p>
+          © <span class="year"></span> First Cargo. All Rights Reserved.
+        </p>
+
+        <a href="#">Back to Top ↑</a>
+      </div>
+
+    </div>
+
+  </footer>
+
 </body>
 </html>

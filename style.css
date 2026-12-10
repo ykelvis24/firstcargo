@@ -1324,7 +1324,7 @@ button:disabled {
   .tracking-message {
     grid-column: 1;
   }
-  .contact-banner-content {
+  .deliver-note-section + .contact-banner .contact-banner-content {
     flex-direction: column;
     align-items: flex-start;
   }
@@ -2569,7 +2569,7 @@ button:disabled {
   transform: scale(1.06);
 }
 
-.service-number {
+.service-page-card .service-number {
   position: absolute;
   top: 14px;
   left: 14px;
@@ -2960,16 +2960,885 @@ button:disabled {
   }
 }
 
+
+/* Shared inner spacing for standard page heroes */
+.page-hero-content {
+  padding-top: 80px;
+  padding-bottom: 80px;
+}
+
+
+/* =========================================
+   FIRST CARGO
+   PREMIUM WHAT WE DELIVER DESIGN
+========================================= */
+
+
+/* 1. PREMIUM HERO */
+
+.deliver-hero {
+  position: relative;
+  isolation: isolate;
+  min-height: 570px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background:
+    url("images/wwdh.jpg")
+    center 55% / cover no-repeat;
+}
+
+.deliver-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(5, 20, 38, 0.96) 0%,
+      rgba(5, 20, 38, 0.82) 48%,
+      rgba(5, 20, 38, 0.35) 100%
+    );
+}
+
+.deliver-hero .page-hero-content {
+  position: relative;
+  z-index: 1;
+  padding-top: 100px;
+  padding-bottom: 100px;
+}
+
+.deliver-hero .eyebrow {
+  color: #8ccaff;
+  letter-spacing: 3px;
+}
+
+.deliver-hero h1 {
+  max-width: 750px;
+  margin: 15px 0 20px;
+  font-size: clamp(45px, 6vw, 76px);
+  line-height: 1.08;
+  letter-spacing: -2px;
+}
+
+.deliver-hero p {
+  max-width: 600px;
+  color: #d8e4ef;
+  font-size: 17px;
+  line-height: 1.9;
+}
+
+.deliver-hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 32px;
+}
+
+.deliver-hero .btn {
+  padding: 16px 25px;
+}
+
+.deliver-hero .btn-outline-light {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 25px;
+  border: 1px solid rgba(255,255,255,0.7);
+  border-radius: 5px;
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+  transition: 0.3s ease;
+}
+
+.deliver-hero .btn-outline-light:hover {
+  background: white;
+  color: var(--navy);
+  transform: translateY(-3px);
+}
+
+
+/* 2. INTRODUCTION SECTION */
+
+.deliver-intro-section {
+  padding: 115px 0;
+  background: white;
+}
+
+.deliver-intro-grid {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  align-items: center;
+  gap: 85px;
+}
+
+.deliver-intro-content h2 {
+  max-width: 550px;
+  margin: 12px 0 25px;
+  font-size: clamp(32px, 4vw, 46px);
+  line-height: 1.2;
+  letter-spacing: -1.2px;
+}
+
+.deliver-intro-content h2 span {
+  color: var(--blue);
+}
+
+.deliver-intro-content p {
+  margin-bottom: 17px;
+  color: #687789;
+  font-size: 15px;
+  line-height: 1.95;
+}
+
+.deliver-intro-content .text-link {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 12px;
+  font-size: 14px;
+  transition: gap 0.3s ease;
+}
+
+.deliver-intro-content .text-link:hover {
+  gap: 8px;
+}
+
+.deliver-intro-image {
+  position: relative;
+  min-width: 0;
+}
+
+.deliver-intro-image img {
+  width: 100%;
+  height: 450px;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 25px 60px rgba(11, 32, 56, 0.13);
+}
+
+.deliver-image-caption {
+  position: absolute;
+  right: -25px;
+  bottom: 25px;
+  left: 25px;
+  padding: 23px 25px;
+  border-left: 4px solid var(--blue);
+  border-radius: 7px;
+  background: white;
+  box-shadow: 0 12px 35px rgba(11, 32, 56, 0.13);
+}
+
+.deliver-image-caption strong {
+  color: var(--navy);
+  font-size: 16px;
+}
+
+.deliver-image-caption span {
+  color: var(--grey);
+  font-size: 13px;
+}
+
+
+/* 3. CARGO CATEGORY SECTION */
+
+.deliver-main-section {
+  padding: 110px 0;
+  background: #f5f8fb;
+}
+
+.deliver-main-section .section-heading {
+  max-width: 720px;
+  margin-bottom: 65px;
+}
+
+.deliver-main-section .section-heading h2 {
+  margin-bottom: 18px;
+  font-size: clamp(32px, 4vw, 44px);
+  letter-spacing: -1px;
+}
+
+.deliver-main-section .section-heading p {
+  color: var(--grey);
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+
+/* 4. PREMIUM CARGO CARDS */
+
+.deliver-main-section .deliver-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  align-items: stretch;
+}
+
+.deliver-main-section .deliver-grid .deliver-item {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #e4eaf0;
+  border-radius: 11px;
+  background: white;
+  box-shadow: 0 5px 20px rgba(11, 32, 56, 0.035);
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.deliver-main-section .deliver-grid .deliver-item:hover {
+  transform: translateY(-9px);
+  border-color: #c8dced;
+  box-shadow: 0 20px 45px rgba(11, 32, 56, 0.12);
+}
+
+
+/* CARD IMAGE */
+
+.deliver-main-section .deliver-grid .deliver-image {
+  position: relative;
+  height: 245px;
+  min-height: 245px;
+  overflow: hidden;
+  background: #dce5ed;
+}
+
+.deliver-main-section .deliver-grid .deliver-image img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.65s ease;
+}
+
+.deliver-main-section .deliver-grid .deliver-item:hover .deliver-image img {
+  transform: scale(1.07);
+}
+
+
+/* IMAGE NUMBER */
+
+.deliver-main-section .deliver-grid .deliver-number {
+  position: absolute;
+  top: 17px;
+  left: 17px;
+  width: 43px;
+  height: 43px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255,255,255,0.35);
+  border-radius: 5px;
+  background: rgba(11, 32, 56, 0.88);
+  color: white;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  backdrop-filter: blur(8px);
+}
+
+
+/* CARD CONTENT */
+
+.deliver-main-section .deliver-grid .deliver-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 27px 26px 30px;
+}
+
+.deliver-main-section .deliver-grid .deliver-category {
+  display: inline-block;
+  margin-bottom: 12px;
+  color: var(--blue);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.deliver-main-section .deliver-grid .deliver-content h3 {
+  margin-bottom: 12px;
+  color: var(--navy);
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.4px;
+}
+
+.deliver-main-section .deliver-grid .deliver-content p {
+  margin: 0;
+  color: #687789;
+  font-size: 14px;
+  line-height: 1.85;
+}
+
+
+/* 5. CARGO INFORMATION NOTICE */
+
+.deliver-note-section {
+  padding: 65px 0;
+  background: white;
+}
+
+.deliver-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 22px;
+  padding: 35px;
+  border: 1px solid #dce8f2;
+  border-left: 4px solid var(--blue);
+  border-radius: 9px;
+  background: #f5f9fd;
+}
+
+.deliver-note-icon {
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--navy);
+  color: white;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.deliver-note h3 {
+  margin-bottom: 10px;
+  color: var(--navy);
+  font-size: 19px;
+}
+
+.deliver-note p {
+  color: var(--grey);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+
+/* 6. CONTACT BANNER */
+
+.deliver-note-section + .contact-banner .contact-banner-content {
+  gap: 40px;
+}
+
+.deliver-note-section + .contact-banner .contact-banner-content h2 {
+  margin: 10px 0;
+  color: white;
+  font-size: clamp(28px, 4vw, 40px);
+}
+
+.deliver-note-section + .contact-banner .contact-banner-content p {
+  max-width: 600px;
+  color: #d7e5f1;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.deliver-note-section + .contact-banner .contact-banner-content .btn-white {
+  flex-shrink: 0;
+  padding: 16px 25px;
+}
+
+
+/* 7. RESPONSIVE DESIGN */
+
+@media (max-width: 1000px) {
+
+  .deliver-intro-grid {
+    gap: 45px;
+  }
+
+  .deliver-image-caption {
+    right: 15px;
+    left: 15px;
+  }
+
+  .deliver-main-section .deliver-grid {
+    gap: 20px;
+  }
+
+}
+
+@media (max-width: 850px) {
+
+  .deliver-main-section .deliver-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .deliver-intro-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .deliver-intro-image img {
+    height: 380px;
+  }
+
+}
+
+@media (max-width: 650px) {
+
+  .deliver-hero {
+    min-height: 500px;
+  }
+
+  .deliver-hero .page-hero-content {
+    padding-top: 75px;
+    padding-bottom: 75px;
+  }
+
+  .deliver-hero h1 {
+    font-size: 43px;
+    letter-spacing: -1px;
+  }
+
+  .deliver-hero p {
+    font-size: 15px;
+  }
+
+  .deliver-hero-buttons {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .deliver-hero-buttons .btn {
+    width: 100%;
+  }
+
+  .deliver-intro-section,
+  .deliver-main-section {
+    padding: 75px 0;
+  }
+
+  .deliver-intro-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .deliver-intro-content h2 {
+    font-size: 34px;
+  }
+
+  .deliver-intro-image img {
+    height: 310px;
+  }
+
+  .deliver-image-caption {
+    right: 12px;
+    bottom: 12px;
+    left: 12px;
+    padding: 17px;
+  }
+
+  .deliver-main-section .section-heading {
+    margin-bottom: 38px;
+  }
+
+  .deliver-main-section .deliver-grid {
+    grid-template-columns: 1fr;
+    gap: 23px;
+  }
+
+  .deliver-main-section .deliver-grid .deliver-image {
+    height: 235px;
+    min-height: 235px;
+  }
+
+  .deliver-main-section .deliver-grid .deliver-content {
+    padding: 23px;
+  }
+
+  .deliver-note-section {
+    padding: 40px 0;
+  }
+
+  .deliver-note {
+    padding: 22px;
+    gap: 15px;
+  }
+
+  .deliver-note-section + .contact-banner .contact-banner-content {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .service-page-card,
-  .service-image-wrap img,
-  .services-intro-image > img,
-  .process-step {
+
+  .deliver-main-section .deliver-grid .deliver-item,
+  .deliver-main-section .deliver-grid .deliver-image img,
+  .deliver-intro-content .text-link {
     transition: none;
   }
 
-  .service-page-card:hover,
-  .process-step:hover {
+  .deliver-main-section .deliver-grid .deliver-item:hover {
     transform: none;
   }
+
+}
+
+
+/* =========================================
+   FIRST CARGO - PREMIUM TRACKING PAGE
+========================================= */
+
+.tracking-hero {
+  min-height: 420px;
+  display: flex;
+  align-items: center;
+  background:
+    linear-gradient(90deg, rgba(7, 28, 50, 0.94), rgba(7, 28, 50, 0.55)),
+    url("images/trackpackage.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+.tracking-hero-content {
+  padding-top: 70px;
+  padding-bottom: 70px;
+}
+
+.tracking-hero h1 {
+  color: white;
+  font-size: clamp(38px, 5vw, 60px);
+  margin: 18px 0;
+  max-width: 750px;
+}
+
+.tracking-hero p {
+  color: rgba(255,255,255,0.8);
+  font-size: 17px;
+  max-width: 620px;
+  line-height: 1.8;
+}
+
+
+/* TRACKING MAIN */
+
+.tracking-main-section {
+  background: #f5f8fb;
+  padding-top: 100px;
+  padding-bottom: 100px;
+}
+
+.tracking-search-wrapper {
+  max-width: 920px;
+  margin: -170px auto 100px;
+  position: relative;
+  z-index: 2;
+}
+
+.tracking-search-icon {
+  background: #102d4b;
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 30px;
+  border-radius: 10px 10px 0 0;
+}
+
+.tracking-search-icon span {
+  font-size: 13px;
+  font-weight: 800;
+  color: #6eb8f0;
+}
+
+.tracking-search-icon small {
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+.tracking-box {
+  background: white;
+  padding: 50px;
+  border: 1px solid #e5ebf1;
+  border-top: none;
+  border-radius: 0 0 10px 10px;
+  box-shadow: 0 20px 55px rgba(16, 45, 75, 0.09);
+}
+
+.tracking-box h2 {
+  color: #102d4b;
+  font-size: clamp(27px, 3vw, 36px);
+  margin: 12px 0;
+}
+
+.tracking-box h2 span {
+  color: #1769aa;
+}
+
+.tracking-box > p {
+  color: #687789;
+  line-height: 1.8;
+  margin-bottom: 30px;
+}
+
+.tracking-form {
+  display: flex;
+  align-items: flex-end;
+  gap: 15px;
+}
+
+.tracking-input-wrapper {
+  flex: 1;
+}
+
+.tracking-input-wrapper label {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: #102d4b;
+  margin-bottom: 10px;
+}
+
+.tracking-form input {
+  width: 100%;
+  height: 58px;
+  padding: 0 18px;
+  border: 1px solid #dce4ec;
+  border-radius: 6px;
+  outline: none;
+  font: inherit;
+  color: #102d4b;
+  background: #fbfcfe;
+  transition: 0.3s ease;
+}
+
+.tracking-form input:focus {
+  border-color: #1769aa;
+  background: white;
+  box-shadow: 0 0 0 4px rgba(23, 105, 170, 0.09);
+}
+
+.tracking-form button {
+  height: 58px;
+  white-space: nowrap;
+  border: none;
+  cursor: pointer;
+}
+
+.tracking-form button span {
+  margin-left: 8px;
+}
+
+.tracking-message {
+  margin-top: 15px;
+  font-size: 14px;
+}
+
+.tracking-search-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding-top: 22px;
+  margin-top: 25px;
+  border-top: 1px solid #edf0f4;
+  color: #8491a0;
+  font-size: 12px;
+}
+
+.tracking-dot {
+  width: 7px;
+  height: 7px;
+  display: inline-block;
+  border-radius: 50%;
+  background: #28a56b;
+  margin-right: 6px;
+}
+
+
+/* TRACKING INFORMATION CARDS */
+
+.tracking-info-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.tracking-info-card {
+  background: white;
+  border: 1px solid #e5ebf1;
+  padding: 32px;
+  border-radius: 8px;
+  transition: 0.3s ease;
+}
+
+.tracking-info-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 15px 35px rgba(16, 45, 75, 0.08);
+}
+
+.tracking-info-number {
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #eaf4fc;
+  color: #1769aa;
+  font-size: 13px;
+  font-weight: 800;
+  border-radius: 6px;
+  margin-bottom: 23px;
+}
+
+.tracking-info-card h3 {
+  color: #102d4b;
+  font-size: 18px;
+  margin-bottom: 12px;
+}
+
+.tracking-info-card p {
+  color: #687789;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+
+/* TRACKING HELP */
+
+.tracking-help-section {
+  margin-top: 100px;
+  padding: 55px;
+  background: #102d4b;
+  border-radius: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 40px;
+  overflow: hidden;
+  position: relative;
+}
+
+.tracking-help-content {
+  max-width: 650px;
+  position: relative;
+  z-index: 1;
+}
+
+.tracking-help-content h2 {
+  color: white;
+  font-size: clamp(25px, 3vw, 35px);
+  margin: 15px 0;
+}
+
+.tracking-help-content p {
+  color: rgba(255,255,255,0.72);
+  line-height: 1.8;
+  margin-bottom: 25px;
+}
+
+.tracking-help-decoration {
+  width: 200px;
+  height: 200px;
+  flex-shrink: 0;
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255,255,255,0.15);
+}
+
+.tracking-help-decoration span {
+  font-size: 65px;
+  font-weight: 800;
+  letter-spacing: -5px;
+}
+
+.tracking-help-decoration small {
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+
+/* TRACKING RESPONSIVENESS */
+
+@media (max-width: 850px) {
+
+  .tracking-info-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .tracking-help-decoration {
+    width: 150px;
+    height: 150px;
+  }
+
+  .tracking-help-decoration span {
+    font-size: 48px;
+  }
+
+}
+
+@media (max-width: 650px) {
+
+  .tracking-hero {
+    min-height: 360px;
+  }
+
+  .tracking-hero-content {
+    padding-top: 55px;
+    padding-bottom: 55px;
+  }
+
+  .tracking-main-section {
+    padding-top: 75px;
+    padding-bottom: 70px;
+  }
+
+  .tracking-search-wrapper {
+    margin-top: -120px;
+    margin-bottom: 65px;
+  }
+
+  .tracking-box {
+    padding: 30px 22px;
+  }
+
+  .tracking-form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .tracking-form button {
+    width: 100%;
+  }
+
+  .tracking-search-footer {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .tracking-info-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .tracking-info-card {
+    padding: 27px;
+  }
+
+  .tracking-help-section {
+    margin-top: 65px;
+    padding: 35px 25px;
+  }
+
+  .tracking-help-decoration {
+    display: none;
+  }
+
 }
