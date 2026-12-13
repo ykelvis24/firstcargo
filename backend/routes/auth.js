@@ -1,3 +1,4 @@
+
 const express = require("express");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
@@ -16,10 +17,10 @@ router.post("/login", async (req, res) => {
       });
     }
 
-    // Find admin account
-    const result = await pool.query("SELECT * FROM admins WHERE email = $1", [
-      email.trim().toLowerCase(),
-    ]);
+    const result = await pool.query(
+      "SELECT * FROM admins WHERE email = $1",
+      [email.trim().toLowerCase()]
+    );
 
     if (result.rows.length === 0) {
       return res.status(401).json({
@@ -29,8 +30,10 @@ router.post("/login", async (req, res) => {
 
     const admin = result.rows[0];
 
-    // Verify password
-    const passwordMatch = await bcrypt.compare(password, admin.password_hash);
+    const passwordMatch = await bcrypt.compare(
+      password,
+      admin.password_hash
+    );
 
     if (!passwordMatch) {
       return res.status(401).json({
@@ -38,18 +41,15 @@ router.post("/login", async (req, res) => {
       });
     }
 
-    if (!process.env.JWT_SECRET) {
-      throw new Error("JWT_SECRET is not configured.");
-    }
-
-    // Generate login token
     const token = jwt.sign(
       {
         adminId: admin.id,
         email: admin.email,
       },
       process.env.JWT_SECRET,
-      { expiresIn: "1h" },
+      {
+        expiresIn: "1h",
+      }
     );
 
     res.json({
@@ -60,13 +60,15 @@ router.post("/login", async (req, res) => {
         email: admin.email,
       },
     });
+
   } catch (error) {
     console.error("Login error:", error.message);
 
     res.status(500).json({
-      message: "Something went wrong during login.",
+      message: "Login failed.",
     });
   }
 });
 
 module.exports = router;
+

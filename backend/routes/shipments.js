@@ -1,233 +1,298 @@
+
 const express = require("express");
 const pool = require("../config/database");
 const verifyAdmin = require("../middleware/verifyAdmin");
 
 const router = express.Router();
 
-// Allowed shipment statuses
-const allowedStatuses = [
-  "Shipment Created",
-  "Picked Up",
-  "In Transit",
-  "Arrived at Facility",
-  "Out for Delivery",
-  "Delivered",
-  "On Hold",
-  "Exception",
-];
 
-// =====================================
-// PUBLIC: TRACK A SHIPMENT
-// =====================================
-
-router.get("/:trackingNumber", async (req, res) => {
-  try {
-    const trackingNumber = req.params.trackingNumber.trim();
-
-    const shipmentResult = await pool.query(
-      `SELECT tracking_number, sender_name, receiver_name,
-              origin, destination, current_location, status,
-              estimated_delivery, created_at, updated_at
-       FROM shipments
-       WHERE tracking_number = $1`,
-      [trackingNumber],
-    );
-
-    if (shipmentResult.rows.length === 0) {
-      return res.status(404).json({
-        message: "Shipment not found. Please check your tracking number.",
-      });
-    }
-
-    const shipment = shipmentResult.rows[0];
-
-    const updatesResult = await pool.query(
-      `SELECT status, location, description, created_at
-       FROM shipment_updates
-       WHERE shipment_id = (
-         SELECT id FROM shipments WHERE tracking_number = $1
-       )
-       ORDER BY created_at DESC`,
-      [trackingNumber],
-    );
-
-    res.json({
-      shipment,
-      history: updatesResult.rows,
-    });
-  } catch (error) {
-    console.error("Tracking error:", error.message);
-
-    res.status(500).json({
-      message: "Unable to retrieve shipment information.",
-    });
-  }
-});
-
-// =====================================
-// ADMIN: CREATE A SHIPMENT
-// =====================================
+// ==========================================
+// CREATE NEW SHIPMENT (ADMIN ONLY)
+// ==========================================
 
 router.post("/", verifyAdmin, async (req, res) => {
-  const {
-    tracking_number,
-    sender_name,
-    receiver_name,
-    origin,
-    destination,
-    current_location,
-    status,
-    estimated_delivery,
-    description,
-  } = req.body;
+    const client = await pool.connect();
 
-  if (!tracking_number || !origin || !destination) {
-    return res.status(400).json({
-      message: "Tracking number, origin and destination are required.",
-    });
-  }
+    try {
+        const {
+            tracking_number,
+            sender_name,
+            receiver_name,
+            origin,
+            destination,
+            current_location,
+            status,
+            estimated_delivery
+        } = req.body;
 
-  const shipmentStatus = status || "Shipment Created";
+        if (
+            !tracking_number ||
+            !sender_name ||
+            !receiver_name ||
+            !origin ||
+            !destination ||
+            !current_location ||
+            !status
+        ) {
+            return res.status(400).json({
+                message: "Please fill in all required shipment fields."
+            });
+        }
 
-  if (!allowedStatuses.includes(shipmentStatus)) {
-    return res.status(400).json({
-      message: "Invalid shipment status.",
-    });
-  }
+        await client.query("BEGIN");
 
-  const client = await pool.connect();
+        // Create shipment
+        const result = await client.query(
+            `INSERT INTO shipments (
+                tracking_number,
+                sender_name,
+                receiver_name,
+                origin,
+                destination,
+                current_location,
+                status,
+                estimated_delivery
+            )
+            VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
+            RETURNING *`,
+            [
+                tracking_number.trim(),
+                sender_name.trim(),
+                receiver_name.trim(),
+                origin.trim(),
+                destination.trim(),
+                current_location.trim(),
+                status,
+                estimated_delivery || null
+            ]
+        );
 
-  try {
-    await client.query("BEGIN");
+        const shipment = result.rows[0];
 
-    const result = await client.query(
-      `INSERT INTO shipments (
-        tracking_number, sender_name, receiver_name,
-        origin, destination, current_location,
-        status, estimated_delivery
-      )
-      VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
-      RETURNING *`,
-      [
-        tracking_number.trim(),
-        sender_name || null,
-        receiver_name || null,
-        origin,
-        destination,
-        current_location || origin,
-        shipmentStatus,
-        estimated_delivery || null,
-      ],
-    );
+        // Create first tracking history event
+        await client.query(
+            `INSERT INTO shipment_updates (
+                shipment_id,
+                status,
+                location,
+                description
+            )
+            VALUES ($1, $2, $3, $4)`,
+            [
+                shipment.id,
+                status,
+                current_location.trim(),
+                "Shipment registered successfully."
+            ]
+        );
 
-    const shipment = result.rows[0];
+        await client.query("COMMIT");
 
-    await client.query(
-      `INSERT INTO shipment_updates (
-        shipment_id, status, location, description
-      )
-      VALUES ($1, $2, $3, $4)`,
-      [
-        shipment.id,
-        shipmentStatus,
-        current_location || origin,
-        description || "Shipment record created.",
-      ],
-    );
+        res.status(201).json({
+            message: "Shipment created successfully!",
+            shipment
+        });
 
-    await client.query("COMMIT");
+    } catch (error) {
+        await client.query("ROLLBACK");
 
-    res.status(201).json({
-      message: "Shipment created successfully!",
-      shipment,
-    });
-  } catch (error) {
-    await client.query("ROLLBACK");
+        console.error("Create shipment error:", error.message);
 
-    console.error("Create shipment error:", error.message);
+        if (error.code === "23505") {
+            return res.status(409).json({
+                message: "This tracking number already exists."
+            });
+        }
 
-    if (error.code === "23505") {
-      return res.status(409).json({
-        message: "This tracking number already exists.",
-      });
+        res.status(500).json({
+            message: "Unable to create shipment."
+        });
+
+    } finally {
+        client.release();
     }
-
-    res.status(500).json({
-      message: "Unable to create shipment.",
-    });
-  } finally {
-    client.release();
-  }
 });
 
-// =====================================
-// ADMIN: UPDATE SHIPMENT STATUS
-// =====================================
+
+// ==========================================
+// GET ALL SHIPMENTS (ADMIN ONLY)
+// ==========================================
+
+router.get("/", verifyAdmin, async (req, res) => {
+    try {
+        const result = await pool.query(
+            `SELECT *
+             FROM shipments
+             ORDER BY created_at DESC`
+        );
+
+        res.json(result.rows);
+
+    } catch (error) {
+        console.error("Get shipments error:", error.message);
+
+        res.status(500).json({
+            message: "Unable to retrieve shipments."
+        });
+    }
+});
+
+
+// ==========================================
+// UPDATE SHIPMENT STATUS (ADMIN ONLY)
+// ==========================================
 
 router.patch("/:id/status", verifyAdmin, async (req, res) => {
-  const { status, location, description } = req.body;
+    const client = await pool.connect();
 
-  if (!allowedStatuses.includes(status) || !location) {
-    return res.status(400).json({
-      message: "A valid status and location are required.",
-    });
-  }
+    try {
+        const { id } = req.params;
 
-  const client = await pool.connect();
+        const {
+            status,
+            current_location,
+            description
+        } = req.body;
 
-  try {
-    await client.query("BEGIN");
+        const allowedStatuses = [
+            "Shipment Created",
+            "Picked Up",
+            "In Transit",
+            "Arrived at Facility",
+            "Out for Delivery",
+            "Delivered",
+            "On Hold",
+            "Exception"
+        ];
 
-    const result = await client.query(
-      `UPDATE shipments
-       SET status = $1,
-           current_location = $2,
-           updated_at = NOW()
-       WHERE id = $3
-       RETURNING id, tracking_number, status, current_location`,
-      [status, location, req.params.id],
-    );
+        if (!status || !allowedStatuses.includes(status)) {
+            return res.status(400).json({
+                message: "Please provide a valid shipment status."
+            });
+        }
 
-    if (result.rows.length === 0) {
-      await client.query("ROLLBACK");
+        if (!current_location || !current_location.trim()) {
+            return res.status(400).json({
+                message: "Current location is required."
+            });
+        }
 
-      return res.status(404).json({
-        message: "Shipment not found.",
-      });
+        await client.query("BEGIN");
+
+        // Update shipment information
+        const result = await client.query(
+            `UPDATE shipments
+             SET status = $1,
+                 current_location = $2,
+                 updated_at = NOW()
+             WHERE id = $3
+             RETURNING *`,
+            [
+                status,
+                current_location.trim(),
+                id
+            ]
+        );
+
+        if (result.rows.length === 0) {
+            await client.query("ROLLBACK");
+
+            return res.status(404).json({
+                message: "Shipment not found."
+            });
+        }
+
+        const shipment = result.rows[0];
+
+        // Save the new tracking timeline event
+        await client.query(
+            `INSERT INTO shipment_updates (
+                shipment_id,
+                status,
+                location,
+                description
+            )
+            VALUES ($1, $2, $3, $4)`,
+            [
+                shipment.id,
+                status,
+                current_location.trim(),
+                description?.trim() || `Shipment status updated to ${status}.`
+            ]
+        );
+
+        await client.query("COMMIT");
+
+        res.json({
+            message: "Shipment status updated successfully!",
+            shipment
+        });
+
+    } catch (error) {
+        await client.query("ROLLBACK");
+
+        console.error("Update shipment error:", error.message);
+
+        res.status(500).json({
+            message: "Unable to update shipment status."
+        });
+
+    } finally {
+        client.release();
     }
-
-    const shipment = result.rows[0];
-
-    await client.query(
-      `INSERT INTO shipment_updates (
-        shipment_id, status, location, description
-      )
-      VALUES ($1, $2, $3, $4)`,
-      [
-        shipment.id,
-        status,
-        location,
-        description || `Shipment status updated to ${status}.`,
-      ],
-    );
-
-    await client.query("COMMIT");
-
-    res.json({
-      message: "Shipment updated successfully!",
-      shipment,
-    });
-  } catch (error) {
-    await client.query("ROLLBACK");
-
-    console.error("Update shipment error:", error.message);
-
-    res.status(500).json({
-      message: "Unable to update shipment.",
-    });
-  } finally {
-    client.release();
-  }
 });
+
+// ==========================================
+// PUBLIC TRACKING LOOKUP
+// ==========================================
+
+router.get("/:trackingNumber", async (req, res) => {
+    try {
+        const { trackingNumber } = req.params;
+
+        // Find shipment
+        const result = await pool.query(
+            `SELECT *
+             FROM shipments
+             WHERE tracking_number = $1`,
+            [trackingNumber.trim()]
+        );
+
+        if (result.rows.length === 0) {
+            return res.status(404).json({
+                message: "No shipment found with that tracking number."
+            });
+        }
+
+        const shipment = result.rows[0];
+
+        // Retrieve shipment tracking history
+        const updates = await pool.query(
+            `SELECT
+                status,
+                location,
+                description,
+                created_at
+             FROM shipment_updates
+             WHERE shipment_id = $1
+             ORDER BY created_at ASC`,
+            [shipment.id]
+        );
+
+        res.json({
+            message: "Shipment found successfully!",
+            shipment,
+            updates: updates.rows
+        });
+
+    } catch (error) {
+        console.error("Tracking lookup error:", error.message);
+
+        res.status(500).json({
+            message: "Unable to track shipment at this time."
+        });
+    }
+});
+
 
 module.exports = router;

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Login | First Cargo Logistics</title>
+    <link rel="icon" type="image/png" href="images/first-cargo-logo.png" />
+    <link rel="stylesheet" href="admin.css" />
+  </head>
+  <body>
+    <main class="admin-container">
+      <!-- Login Section -->
+      <section class="login-section" id="loginSection">
+        <div class="admin-logo">
+          <h2>FIRST <span>CARGO</span></h2>
+          <p>GLOBAL LOGISTICS</p>
+        </div>
+
+        <h1>Admin Login</h1>
+        <p>Sign in to manage shipments.</p>
+
+        <form id="loginForm">
+          <label for="adminEmail">Email Address</label>
+          <input type="email" id="adminEmail" required />
+
+          <label for="adminPassword">Password</label>
+
+          <div class="password-wrapper">
+            <input type="password" id="adminPassword" required />
+            <button type="button" id="togglePassword">Show</button>
+          </div>
+
+          <button type="submit" id="loginButton">Sign In</button>
+          <p id="loginMessage"></p>
+        </form>
+      </section>
+
+      <!-- Dashboard Section -->
+      <section id="dashboardSection" hidden>
+        <h1>Shipment Dashboard</h1>
+        <button id="logoutButton">Log Out</button>
+
+        <div class="stats">
+          <div>Total Shipments: <strong id="totalShipments">0</strong></div>
+          <div>In Transit: <strong id="transitShipments">0</strong></div>
+          <div>Delivered: <strong id="deliveredShipments">0</strong></div>
+        </div>
+
+        <h2>Create New Shipment</h2>
+
+        <form id="shipmentForm">
+          <input id="trackingNumber" placeholder="Tracking Number" required />
+          <input id="senderName" placeholder="Sender Name" required />
+          <input id="receiverName" placeholder="Receiver Name" required />
+          <input id="origin" placeholder="Origin" required />
+          <input id="destination" placeholder="Destination" required />
+          <input id="currentLocation" placeholder="Current Location" required />
+
+          <select id="shipmentStatus" required>
+            <option value="Shipment Created">Shipment Created</option>
+            <option value="Picked Up">Picked Up</option>
+            <option value="In Transit">In Transit</option>
+            <option value="Arrived at Facility">Arrived at Facility</option>
+            <option value="Out for Delivery">Out for Delivery</option>
+            <option value="Delivered">Delivered</option>
+            <option value="On Hold">On Hold</option>
+            <option value="Exception">Exception</option>
+          </select>
+
+          <input type="date" id="estimatedDelivery" />
+          <textarea
+            id="shipmentDescription"
+            placeholder="Shipment description"
+          ></textarea>
+
+          <button type="submit" id="addShipmentButton">Create Shipment</button>
+          <p id="shipmentMessage"></p>
+        </form>
+
+        <h2>All Shipments</h2>
+        <div id="shipmentList"></div>
+      </section>
+    </main>
+
+    <script src="admin.js"></script>
+  </body>
+</html>

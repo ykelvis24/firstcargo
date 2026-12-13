@@ -31,24 +31,6 @@ document.querySelectorAll("#year, .year").forEach((element) => {
   element.textContent = new Date().getFullYear();
 });
 
-/* =================================
-   TRACKING PLACEHOLDER
-================================= */
-
-const trackingForm = document.getElementById("trackingForm");
-
-if (trackingForm) {
-  trackingForm.addEventListener("submit", (event) => {
-    event.preventDefault();
-
-    const number = document.getElementById("trackingNumber").value.trim();
-    const message = document.getElementById("trackingMessage");
-
-    message.textContent = number
-      ? "Live tracking integration is required to retrieve your shipment status. Please contact our team."
-      : "Please enter your tracking number.";
-  });
-}
 
 /* =================================
    QUOTE AND CONTACT EMAIL FORMS
