@@ -71,14 +71,6 @@ setupEmailForm("quoteForm", "quoteMessage", "New Shipping Quote Request", [
   { name: "cargo", label: "Cargo Description" },
 ]);
 
-setupEmailForm("contactForm", "contactStatus", "Website Contact Message", [
-  { name: "name", label: "Name" },
-  { name: "email", label: "Email" },
-  { name: "phone", label: "Phone" },
-  { name: "subject", label: "Subject" },
-  { name: "message", label: "Message" },
-]);
-
 /* =================================
    SERVICE CARD LEARN MORE
 ================================= */
