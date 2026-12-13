@@ -4163,4 +4163,7 @@ button:disabled {
     padding: 0;
     margin-left: 0;
   }
+  .navbar {
+  padding-right: 15px;
+}
 }
