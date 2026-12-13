@@ -1,50 +1,61 @@
-const API_URL = "https://first-cargo-backend.onrender.com";
 
-const contactForm = document.getElementById("contactForm");
+const express = require("express");
+const gmail = require("../config/email");
 
-if (contactForm) {
-    contactForm.addEventListener("submit", async (event) => {
-        event.preventDefault();
+const router = express.Router();
 
-        const submitButton = contactForm.querySelector('button[type="submit"]');
-        const status = document.getElementById("contactStatus");
+router.post("/", async (req, res) => {
+  try {
+    const { name, email, phone, subject, message } = req.body;
 
-        const formData = {
-            name: document.getElementById("contactName").value.trim(),
-            email: document.getElementById("contactEmail").value.trim(),
-            phone: document.getElementById("contactPhone").value.trim(),
-            subject: document.getElementById("contactSubject").value.trim(),
-            message: document.getElementById("contactMessage").value.trim()
-        };
+    if (!name || !email || !message) {
+      return res.status(400).json({
+        message: "Please provide your name, email and message.",
+      });
+    }
 
-        try {
-            submitButton.disabled = true;
-            submitButton.textContent = "Sending...";
+    const emailContent = [
+      `From: First Cargo Website <${process.env.GMAIL_USER}>`,
+      `To: ykelvis01@gmail.com`,
+      `Reply-To: ${email}`,
+      `Subject: Website Contact: ${subject || "New Message"}`,
+      "MIME-Version: 1.0",
+      "Content-Type: text/plain; charset=utf-8",
+      "",
+      "New message from the First Cargo website.",
+      "",
+      `Name: ${name}`,
+      `Email: ${email}`,
+      `Phone: ${phone || "Not provided"}`,
+      `Subject: ${subject || "Not provided"}`,
+      "",
+      "Message:",
+      message,
+    ].join("\n");
 
-            status.textContent = "";
+    const encodedEmail = Buffer.from(emailContent)
+      .toString("base64")
+      .replace(/\+/g, "-")
+      .replace(/\//g, "_")
+      .replace(/=+$/, "");
 
-            const response = await fetch(`${API_URL}/api/contact`, {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify(formData)
-            });
-
-            const result = await response.json();
-
-            if (!response.ok) {
-                throw new Error(result.message || "Message could not be sent.");
-            }
-
-            status.textContent = result.message;
-            contactForm.reset();
-
-        } catch (error) {
-            status.textContent = error.message || "Something went wrong. Please try again.";
-        } finally {
-            submitButton.disabled = false;
-            submitButton.textContent = "Send Message";
-        }
+    await gmail.users.messages.send({
+      userId: "me",
+      requestBody: {
+        raw: encodedEmail,
+      },
     });
-}
+
+    res.status(200).json({
+      message: "Your message has been sent successfully!",
+    });
+  } catch (error) {
+    console.error("Contact form email error:", error.message);
+
+    res.status(500).json({
+      message: "Unable to send your message right now. Please try again later.",
+    });
+  }
+});
+
+module.exports = router;
