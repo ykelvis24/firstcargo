@@ -1,5 +1,5 @@
 
-const API_URL = "http://localhost:5000";
+const API_URL = "https://first-cargo-backend.onrender.com";
 
 const trackingForm = document.getElementById("trackingForm");
 const trackingInput = document.getElementById("trackingNumber");
