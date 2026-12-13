@@ -57,7 +57,7 @@ function setupEmailForm(formId, messageId, subjectText, fieldNames) {
 
     message.textContent = "Opening your email application...";
 
-    window.location.href = `mailto:info@Firstcargoair.com?subject=${subject}&body=${emailBody}`;
+    window.location.href = `mailto:1stcargologistic@gmail.com?subject=${subject}&body=${emailBody}`;
   });
 }
 
