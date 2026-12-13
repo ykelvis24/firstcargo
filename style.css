@@ -178,7 +178,7 @@ button:disabled {
 .navbar {
   min-height: 85px;
   display: flex;
-  align-items: center;
+  align-items:center;
   justify-content: space-between;
 }
 
@@ -4147,4 +4147,20 @@ button:disabled {
     display: block;
     font-size: 9px;
     letter-spacing: 2px;
+}
+@media (max-width: 768px) {
+  .header .container {
+    width: 100%;
+    max-width: none;
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
+@media (max-width: 768px) {
+  .header .container,
+  .navbar.container,
+  .logo {
+    padding: 0;
+    margin-left: 0;
+  }
 }
