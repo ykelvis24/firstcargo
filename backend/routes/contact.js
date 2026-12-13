@@ -16,7 +16,7 @@ router.post("/", async (req, res) => {
 
     const emailContent = [
       `From: First Cargo Website <${process.env.GMAIL_USER}>`,
-      "To: ykelvis01@gmail.com",
+     `To: ${process.env.GMAIL_USER}`,
       `Reply-To: ${email}`,
       `Subject: Website Contact: ${subject || "New Message"}`,
       "MIME-Version: 1.0",
